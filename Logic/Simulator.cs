@@ -9,25 +9,22 @@ public static class Simulator
     {
         int c = Math.Max(1, s.Servers);
         double gap = ModelInfo.MeanGap(s), service = ModelInfo.MeanService(s);
-        double rho = service / (c * gap);
+        double lambda = 1 / gap;
+        double mu = 1 / service;
+        double utilization = lambda / mu;
         string arrival = ModelInfo.ArrivalKind(s);
-        string serviceKind = ModelInfo.ServiceKind(s);
-        var table = arrival == "M" ? Poisson.BuildTable(s.ArrivalRate) : null;
-        int customers = table != null ? table.Count : Math.Max(1, s.Customers);
-        var generated = CreateCustomers(s, arrival, serviceKind, table, customers, s.Priority);
-        int serverStart = Math.Max(0, (int)Math.Floor(s.ServerStart));
-        var schedule = Scheduler.Run(generated, c, s.Priority, s.Priority && s.Preemptive, null, serverStart);
-        double utilization = Stats.SystemUtilization(schedule.Segments, schedule.Customers, c);
+        int customers = arrival == "M" ? Poisson.BuildTable(s.ArrivalRate).Count
+                                       : Math.Max(1, s.Customers);
         return new Preview
         {
-            ArrivalRate = Safe(1 / gap),
-            ServiceRate = Safe(1 / service),
+            ArrivalRate = Safe(lambda),
+            ServiceRate = Safe(mu),
             MeanService = Safe(service),
             Servers = c,
-            ServerStart = serverStart,
+            ServerStart = Math.Max(0, s.ServerStart),
             Utilization = Safe(utilization),
             Customers = customers,
-            Stability = rho < 0.8 ? "ok" : rho < 1 ? "warn" : "bad"
+            Stability = utilization < 0.8 ? "ok" : utilization < 1 ? "warn" : "bad"
         };
     }
 

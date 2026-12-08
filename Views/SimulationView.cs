@@ -103,7 +103,7 @@ public class SimulationView : ScrollViewer
         {
             (F(p.ArrivalRate, 4) + "/min", "Arrival rate λ"), (F(p.ServiceRate, 4) + "/min", "Service rate μ per server"),
             (F(p.MeanService) + " min", "Mean service time"), (p.Servers.ToString(), "Servers c"),
-            (p.ServerStart + " min", "Servers start at"), (F(p.Utilization * 100, 1) + "%", "Utilization = utilized server time ÷ total service time"),
+            (p.ServerStart + " min", "Servers start at"), (F(p.Utilization * 100, 1) + "%", "Utilization = λ ÷ μ"),
             (p.Customers.ToString(), "Customers generated")
         }) metrics.Children.Add(Ui.Kpi(value, label, 175));
 

@@ -45,3 +45,4 @@ C:\Users\hp 2026\Downloads\NICVD-Simulator-Group-1-main\NICVD-Simulator-Group-1-
 C:\Users\hp 2026\Downloads\NICVD-Simulator-Group-1-main\NICVD-Simulator-Group-1-main\sim\QueueTools\obj\Debug\net10.0-windows\QueueTools.pdb
 C:\Users\hp 2026\Downloads\NICVD-Simulator-Group-1-main\NICVD-Simulator-Group-1-main\sim\QueueTools\obj\Debug\net10.0-windows\QueueTools.genruntimeconfig.cache
 C:\Users\hp 2026\Downloads\NICVD-Simulator-Group-1-main\NICVD-Simulator-Group-1-main\sim\QueueTools\obj\Debug\net10.0-windows\ref\QueueTools.dll
+C:\Users\hp 2026\Downloads\NICVD-Simulator-Group-1-main\NICVD-Simulator-Group-1-main\sim\QueueTools\obj\Debug\net10.0-windows\QueueTools.sourcelink.json
